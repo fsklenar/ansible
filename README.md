@@ -69,7 +69,7 @@ It pairs with the [terraform-hetzner](https://github.com/fsklenar/terraform-hetz
   ansible-galaxy collection install community.crypto community.general ansible.posix
   ```
 - Target systems: Ubuntu 24.04 (apt-based). The WireGuard role also has a RHEL/dnf branch.
-- An SSH key pair on your workstation. The playbooks install `~/.ssh/id_ed25519.pub` (some steps use `id_rsa.pub` or `id_rsa_salauser.pub`, see [Security notes](#security-notes)).
+- An SSH key pair on your workstation. The playbooks install `~/.ssh/id_ed25519.pub`, see [Security notes](#security-notes)).
 
 ## Inventory
 
@@ -186,7 +186,7 @@ Common settings (users, Docker repo line, SSL paths, Cloudflare zone) are in [`c
 
 | Playbook | Purpose |
 |----------|---------|
-| `01-initial-setup.yaml` | Creates `ansible`, admin and `salauser` users; sudo; SSH keys; **root login disabled**, **password login disabled**; timezone; curl and vim. Run first as `-u root` on a fresh VM |
+| `01-initial-setup.yaml` | Creates `ansible`, admin users; sudo; SSH keys; **root login disabled**, **password login disabled**; timezone; curl and vim. Run first as `-u root` on a fresh VM |
 | `dns.yaml` | Creates or updates a Cloudflare A record. Needs `-e dns_content=<ip>` and `-e cf_api_token=<base64 token>` plus a `dns_record` from the VM's `vars.yaml` |
 | `docker-install.yaml` | Installs Docker CE; on the `docker-vm` group clones the Docker repo and adds an `@reboot` cron job |
 | `tailscale-setup.yaml` | Installs Tailscale and joins the tailnet with an OAuth client (tag `k8s-node`) |
@@ -296,7 +296,7 @@ Nothing sensitive is stored in the repository. Provide these at run time:
 - The initial-setup playbooks **disable SSH password authentication** and restrict root login. Make sure your key is installed before you reboot or re-run them.
 - `salaserver/hostserver/01-initial-setup.yaml` sets `mitigations=off` (CPU vulnerability mitigations disabled) for performance. Remove that task on shared or internet-facing hosts.
 - `04-ubuntu-vm-preparation.yaml` prints the generated VM root password in the Ansible output and briefly writes it to `/tmp/passwordfile`. Change it after first login.
-- Key files differ between playbooks: `id_ed25519.pub` for users, `id_rsa.pub` for VM images, `id_rsa_salauser.pub` for `salauser`. Make sure the ones you need exist.
+- Key files differ between playbooks: `id_ed25519.pub` for users. Make sure the ones you need exist.
 - The WireGuard public key is intentionally published on HAProxy port 444. The private key stays in `/etc/wireguard` (mode `0600`).
 - The `ansible` user gets passwordless sudo.
 

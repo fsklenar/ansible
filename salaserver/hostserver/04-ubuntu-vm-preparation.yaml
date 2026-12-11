@@ -40,8 +40,8 @@
 
       - name: copy ssh public key
         copy: 
-          src: ~/.ssh/id_rsa.pub 
-          dest: /tmp/id_rsa.pub
+          src: ~/.ssh/id_ed25519.pub
+          dest: /tmp/id_ed25519.pub
           mode: '0600'
           group: root
           owner: root
@@ -62,7 +62,7 @@
            sudo qemu-img resize "/srv/data/img/{{ vm_img_name }}" +25G
            sudo virt-customize -a "/srv/data/img/{{ vm_img_name }}" --root-password password:$randpass \
              --upload /tmp/vm-netplan-network.yaml:/etc/netplan/01-vm-netplan-network.yaml \
-             --ssh-inject root:file:/tmp/id_rsa.pub \
+             --ssh-inject root:file:/tmp/id_ed25519.pub \
              --timezone "Europe/Bratislava" \
              --uninstall openssh-server \
              --firstboot-install openssh-server \
